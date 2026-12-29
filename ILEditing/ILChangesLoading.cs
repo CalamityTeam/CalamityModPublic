@@ -138,7 +138,7 @@ namespace CalamityMod.ILEditing
             On_WorldGen.SmashAltar += PreventSmashAltarCode;
             IL_WorldGen.hardUpdateWorld += AdjustChlorophyteSpawnRate;
             IL_WorldGen.Chlorophyte += AdjustChlorophyteSpawnLimits;
-            IL_UIWorldCreation.SetDefaultOptions += ChangeDefaultWorldSize;
+            On_UIWorldCreation.SetDefaultOptions += ChangeDefaultWorldSize;
             IL_UIWorldCreation.AddWorldSizeOptions += SwapSmallDescriptionKey;
             On_WorldGen.MakeDungeon += LimitDungeonEntranceXPosition;
             IL_WorldGen.DungeonHalls += LimitDungeonHallsXPosition;
