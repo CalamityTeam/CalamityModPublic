@@ -9,6 +9,15 @@ namespace CalamityMod.Projectiles.Ranged
     {
         public new string LocalizationCategory => "Projectiles.Ranged";
         public override string Texture => "CalamityMod/Projectiles/Ranged/RealmRavagerBullet";
+
+        // A single shot fires 40 pellets. Keep the first impact audible without stacking or restarting it.
+        private static readonly SoundStyle NPCImpactSound = SoundID.Item10 with
+        {
+            Identifier = "CalamityMod/BouncingShotgunPellet/NPCHit",
+            MaxInstances = 1,
+            SoundLimitBehavior = SoundLimitBehavior.IgnoreNew
+        };
+
         private int bounce = 3;
         public override void SetDefaults()
         {
@@ -68,7 +77,7 @@ namespace CalamityMod.Projectiles.Ranged
             return false;
         }
 
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) => SoundEngine.PlaySound(SoundID.Item10, Projectile.Center);
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) => SoundEngine.PlaySound(NPCImpactSound, Projectile.Center);
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info) => SoundEngine.PlaySound(SoundID.Item10, Projectile.Center);
 
